@@ -14,7 +14,9 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory website
 
 ## GitHub Stars
 
-发布时，工作流将 AutoWonder 官方仓库的 Stars 数量和获取时间写入首页。测试仓库的 GitHub Actions 每 5 分钟检查一次，数字变化或页面缺少数字时才重新发布门户。定时查询失败会保留线上版本，下次检查时重试。整个过程不提交代码，也无需发布 AutoWonder 应用。
+发布时，工作流将 AutoWonder 官方仓库的 Stars 数量和获取时间写入首页。给[测试仓库](https://github.com/gzzzsGit/autowonder-portal-preview-20261211)加 Star 会触发 `watch: started`，重新查询官方仓库并发布。测试仓库的 Star 不计入官网数字，验证时可对比首页源码中 `data-star-updated` 的变化。取消 Star 不会触发此事件。
+
+工作流还配置了每 5 分钟检查一次的定时任务，数字变化或页面缺少数字时才重新发布门户。点星或定时检查时查询失败会保留线上版本。整个过程不提交代码，也无需发布 AutoWonder 应用。
 
 页面优先展示首页和浏览器缓存中较新的数字，超过 10 分钟后会在打开页面或网络恢复时刷新。刷新失败会保留已有数字。如果没有任何可用数据，按钮只显示星标和 Stars，仍可点击前往仓库。
 
